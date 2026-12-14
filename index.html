@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Reading Room</title>
+<title>Sani&rsquo;s Reading Room</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
@@ -357,6 +357,22 @@ body{padding-bottom:84px}
   .flame{animation:none}
   *{transition:none !important}
 }
+
+/* moving pictures */
+.reels{display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:28px 22px; padding:8px 4px 14px; align-items:start}
+.reel{margin:0; transform:rotate(var(--tilt,0deg))}
+.reel-frame{position:relative; background:#140e0a; padding:12px 24px; border-radius:3px;
+  box-shadow:0 12px 26px rgba(0,0,0,.5), inset 0 0 0 1px rgba(233,220,192,.12)}
+.reel-frame::before,.reel-frame::after{content:''; position:absolute; top:8px; bottom:8px; width:9px; border-radius:2px; opacity:.6;
+  background:repeating-linear-gradient(to bottom, transparent 0 5px, #e9dcc0 5px 12px, transparent 12px 17px)}
+.reel-frame::before{left:7px} .reel-frame::after{right:7px}
+.reel-screen{position:relative; overflow:hidden; border-radius:2px; background:#000}
+.reel video{display:block; width:100%; height:auto; filter:sepia(.16) contrast(1.06) saturate(1.1)}
+.reel-grain{position:absolute; inset:0; pointer-events:none; background-image:var(--grain-img); background-size:200px 200px; mix-blend-mode:overlay; opacity:.45}
+.reel-vig{position:absolute; inset:0; pointer-events:none; box-shadow:inset 0 0 46px rgba(0,0,0,.6)}
+.reel-tag{position:absolute; top:10px; left:12px; font-family:var(--caps); font-size:11px; letter-spacing:.16em; color:#ff9a3c; pointer-events:none; text-shadow:0 0 6px rgba(255,120,40,.6)}
+.reel figcaption{font-family:var(--display); font-style:italic; font-weight:600; font-size:19px; color:#e9dcc0; text-align:center; margin-top:10px}
+@media (max-width:520px){ .reels{grid-template-columns:1fr 1fr; gap:22px 14px} .reel-frame{padding:9px 18px} .reel figcaption{font-size:16px} }
 </style>
 </head>
 <body>
@@ -613,8 +629,8 @@ body{padding-bottom:84px}
       <div class="window-cap">ciel</div>
     </div>
     <div>
-      <svg class="title-art" viewBox="0 0 560 92" role="img" aria-label="The Reading Room">
-        <text x="2" y="66" font-family="Cormorant Garamond, Garamond, serif" font-style="italic" font-weight="600" font-size="70" fill="url(#goldGrad)" filter="url(#foil)">The Reading Room</text>
+      <svg class="title-art" viewBox="0 0 620 92" role="img" aria-label="Sani’s Reading Room">
+        <text x="2" y="66" font-family="Cormorant Garamond, Garamond, serif" font-style="italic" font-weight="600" font-size="62" fill="url(#goldGrad)" filter="url(#foil)">Sani’s Reading Room</text>
       </svg>
       <p class="kicker">Jenni&rsquo;s shelf</p>
       <p class="tagline">A record of what she reads, and what she should read next.</p>
@@ -723,9 +739,12 @@ body{padding-bottom:84px}
     <section id="v-photos" data-v="photos" hidden>
       <div class="card ornate">
         <h2>The scrapbook</h2>
-        <p class="sub">Photo booths, Kanpeki, TESO, the bakery, the dock, and everything in between.</p>
+        <p class="sub">Photo booths, Kanpeki, TESO, the bakery, the dock, the Garden Lights dragon, and everything since we made it official &hearts;</p>
         <p class="hint">Tap any photo to see it bigger.</p>
       </div>
+      <div class="section-head"><h3>Moving pictures</h3><span class="meta">tap to play</span></div>
+      <div class="reels" id="reels"></div>
+      <div class="section-head"><h3>Stills</h3><span class="meta" id="photoMeta"></span></div>
       <div class="filmstrip" id="filmstrip" role="list" aria-label="All photos"></div>
       <div class="scrap" id="scrap"></div>
     </section>
@@ -1422,7 +1441,25 @@ const PHOTOS=[
  {f:'30',w:752,h:1000,cap:'Golden hour',nd:1},
  {f:'31',w:750,h:1000,cap:'Sketchbook portraits',nd:1},
  {f:'32',w:750,h:1000,cap:'Motion blur',nd:1},
- {f:'33',w:750,h:1000,cap:'Plaid hat and sunglasses',nd:1}
+ {f:'33',w:750,h:1000,cap:'Plaid hat and sunglasses',nd:1},
+ {f:'34',w:562,h:1000,cap:'Under the dragon at Garden Lights',nd:1},
+ {f:'35',w:562,h:1000,cap:'Dragon selfie, take two',nd:1},
+ {f:'36',w:562,h:1000,cap:'Dragon selfie, take three',nd:1},
+ {f:'37',w:754,h:1000,cap:'Golden hour in the leaves',nd:1},
+ {f:'38',w:562,h:1000,cap:'Box fort',nd:1},
+ {f:'39',w:1000,h:734,cap:'Hello Kitty and the bookshelf',nd:1},
+ {f:'40',w:1000,h:750,cap:'Hiding behind Hello Kitty',nd:1},
+ {f:'41',w:764,h:1000,cap:'A very serious grilled cheese',nd:1},
+ {f:'42',w:768,h:1000,cap:'Pink pajama mirror check',nd:1},
+ {f:'43',w:1000,h:750,cap:'Pajama sprawl',nd:1},
+ {f:'44',w:1000,h:750,cap:'Upside-down glam',nd:1},
+ {f:'45',w:750,h:1000,cap:'Peekaboo',nd:1},
+ {f:'46',w:563,h:1000,cap:'FaceTime, shh',nd:1},
+ {f:'47',w:460,h:1000,cap:'Doodled in red',nd:1},
+ {f:'48',w:512,h:512,cap:'The pout',nd:1},
+ {f:'49',w:782,h:1000,cap:'Mirror check, beanie edition',nd:1},
+ {f:'50',w:562,h:1000,cap:'His turn',nd:1},
+ {f:'51',w:562,h:1000,cap:"Driver's seat",nd:1}
 ];
 const TAPES=['#f2a9c4','#a9c8ea','#bfe3c8','#c9b8f2','#f6d58e'];
 document.getElementById('grainImg').setAttribute('href','data:image/svg+xml,'+encodeURIComponent(grain));
@@ -1488,6 +1525,26 @@ $('lightbox').addEventListener('click',e=>{ if(e.target.id==='lightbox') closeLB
 document.addEventListener('keydown',e=>{ if($('lightbox').hidden) return; if(e.key==='Escape') closeLB(); if(e.key==='ArrowLeft') openLB(lbIdx-1); if(e.key==='ArrowRight') openLB(lbIdx+1); });
 let tx=null; $('lightbox').addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
 $('lightbox').addEventListener('touchend',e=>{ if(tx==null) return; const dx=e.changedTouches[0].clientX-tx; if(Math.abs(dx)>50) openLB(lbIdx+(dx<0?1:-1)); tx=null; });
+
+
+/* ---------- moving pictures ---------- */
+const REELS=[
+ {f:'v1',cap:'Out in the holiday lights'},
+ {f:'v2',cap:'Purple light, us two'},
+ {f:'v3',cap:'Hello Kitty cameo'},
+ {f:'v4',cap:'After dark'}
+];
+(function(){
+  const box=$('reels'); if(!box) return;
+  box.innerHTML=REELS.map((r,i)=>`<figure class="reel" style="--tilt:${[-1.6,1.2,-0.8,1.7][i%4]}deg">
+    <div class="reel-frame"><div class="reel-screen">
+      <video src="videos/${r.f}.mp4" poster="videos/${r.f}.jpg" preload="none" playsinline loop controls aria-label="${esc(r.cap)}"></video>
+      <div class="reel-grain"></div><div class="reel-vig"></div><span class="reel-tag">REEL ${String(i+1).padStart(2,'0')}</span>
+    </div></div>
+    <figcaption>${esc(r.cap)}</figcaption></figure>`).join('');
+  box.addEventListener('play',e=>{ box.querySelectorAll('video').forEach(v=>{ if(v!==e.target) v.pause(); }); },true);
+  const pm=$('photoMeta'); if(pm) pm.textContent=PHOTOS.length+' photos';
+})();
 
 /* ---------- sound bar ---------- */
 (function(){
