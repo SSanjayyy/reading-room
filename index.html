@@ -34,8 +34,11 @@ button:disabled{opacity:.6;cursor:wait}
 .remember input{width:auto;margin:0}
 .msg{min-height:22px;margin-top:12px;font-style:italic;color:var(--pink)}
 .shake{animation:sh .35s}
+.fl{animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(115vh)}}
+.xmas{font-family:"IM Fell English SC",Georgia,serif;letter-spacing:.14em;color:#cfe6ff;font-size:13px;margin:-14px 0 18px}
 @keyframes sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
-@media (prefers-reduced-motion:reduce){.shake{animation:none}}
+@media (prefers-reduced-motion:reduce){.shake,.fl{animation:none}}
 </style>
 </head>
 <body>
@@ -49,6 +52,7 @@ button:disabled{opacity:.6;cursor:wait}
   </svg>
   <h1>Sani&rsquo;s Reading Room</h1>
   <p class="kicker">for Jenni only</p>
+  <p class="xmas">&#10052; merry christmas &#10052;</p>
   <label for="pw">the secret word</label>
   <input id="pw" type="password" autocapitalize="none" autocorrect="off" spellcheck="false" required>
   <div class="remember"><input type="checkbox" id="rem" checked><label for="rem" style="margin:0;font-family:inherit;letter-spacing:0;font-size:15px">remember me on this device</label></div>
@@ -60,7 +64,7 @@ const SALT="f60dR0hYYrykO2n+7wA44w==", ITER=250000;
 const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u)));
 const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const $=id=>document.getElementById(id);
-(function(){const s=$('motes');let h='';for(let i=0;i<26;i++){h+=`<circle cx="${Math.random()*100}%" cy="${Math.random()*100}%" r="${(Math.random()*1.6+.4).toFixed(1)}" fill="#f1d79a" opacity="${(Math.random()*.4+.1).toFixed(2)}"/>`}s.innerHTML=h})();
+(function(){const s=$('motes');let h='';for(let i=0;i<46;i++){h+=`<circle class="fl" cx="${Math.random()*100}%" cy="${-5-Math.random()*10}%" r="${(Math.random()*2+.6).toFixed(1)}" fill="${i%5?'#fff':'#f1d79a'}" opacity="${(Math.random()*.5+.35).toFixed(2)}" style="animation-duration:${(7+Math.random()*9).toFixed(1)}s;animation-delay:-${(Math.random()*16).toFixed(1)}s"/>`}s.innerHTML=h})();
 async function derive(pw){
   const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw.trim().toLowerCase()),'PBKDF2',false,['deriveBits']);
   return crypto.subtle.deriveBits({name:'PBKDF2',salt:unb64(SALT),iterations:ITER,hash:'SHA-256'},base,256);
